@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>01 MARKETING｜成果に直結するマーケティングを。</title>
+<meta name="description" content="01 MARKETINGは、テレビ広告からデジタル、SNS、クラウドファンディングまで。戦略立案から実行、効果測定までを一気通貫で支援するマーケティングパートナーです。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========= RESET & BASE ========= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0a0d0b;
+  color: #e8ede9;
+  line-height: 1.7;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* ========= DESIGN TOKENS ========= */
+:root {
+  --bg-0: #06080a;       /* deepest */
+  --bg-1: #0a0d0b;       /* primary */
+  --bg-2: #11151a;       /* cards */
+  --bg-3: #161a20;       /* elevated */
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.16);
+  --text-0: #f5faf6;
+  --text-1: #e8ede9;
+  --text-2: #a2a9a5;
+  --text-3: #6b716d;
+  --green-400: #4ade80;
+  --green-500: #22d36b;   /* brand green (logo-inspired) */
+  --green-600: #16a34a;
+  --green-700: #0f7a36;
+  --glow: 0 0 40px rgba(34, 211, 107, 0.18);
+}
+
+/* ========= TYPOGRAPHY ========= */
+h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: var(--text-0); }
+.display {
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.mono { font-family: 'Space Grotesk', 'Inter', monospace; letter-spacing: 0.02em; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--green-500);
+}
+.eyebrow::before {
+  content: "";
+  width: 28px; height: 1px;
+  background: var(--green-500);
+}
+
+/* ========= LAYOUT ========= */
+.container { width: min(1240px, 92%); margin: 0 auto; }
+
+/* ========= HEADER / NAV ========= */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 0;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(6, 8, 10, 0.65);
+  border-bottom: 1px solid transparent;
+  transition: all .3s ease;
+}
+.site-header.scrolled {
+  padding: 12px 0;
+  border-bottom-color: var(--border);
+  background: rgba(6, 8, 10, 0.85);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo {
+  display: inline-flex; align-items: center;
+  color: var(--text-0);
+  transition: opacity .2s ease;
+}
+.logo:hover { opacity: 0.85; }
+.logo img {
+  height: 56px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 20px rgba(34,211,107,0.25));
+  transition: height .3s ease;
+}
+.site-header.scrolled .logo img { height: 46px; }
+.footer-brand .logo img { height: 60px; }
+@media (max-width: 600px) {
+  .logo img { height: 42px; }
+  .site-header.scrolled .logo img { height: 38px; }
+}
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 14px; font-weight: 500;
+  color: var(--text-1);
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--green-500); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  background: var(--green-500);
+  color: #06080a !important;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all .25s ease;
+  box-shadow: 0 4px 24px rgba(34,211,107,0.25);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.nav-cta:hover {
+  background: var(--green-400);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(34,211,107,0.4);
+}
+.menu-toggle { display: none; }
+
+/* ========= HERO ========= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 140px 0 100px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 20% 30%, rgba(34,211,107,0.12), transparent 50%),
+              radial-gradient(ellipse at 80% 70%, rgba(34,211,107,0.06), transparent 60%),
+              var(--bg-0);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 90%);
+  pointer-events: none;
+}
+.hero-orb {
+  position: absolute;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,211,107,0.35), transparent 60%);
+  filter: blur(80px);
+  top: -10%; right: -10%;
+  animation: float 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-orb.two {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(22,163,74,0.2), transparent 65%);
+  top: 60%; left: -10%;
+  animation-delay: -7s;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.08); }
+}
+.hero-inner { position: relative; z-index: 2; }
+.hero h1 {
+  font-size: clamp(40px, 7vw, 96px);
+  line-height: 1.05;
+  margin: 28px 0 32px;
+  color: var(--text-0);
+}
+.hero h1 .accent {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--green-400), var(--green-500), #9be7b4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  /* italic 右端のはみ出しで次の文字と被らないよう最小限の余白を確保 */
+  padding-right: 0.22em;
+  margin-right: 0.02em;
+}
+.hero h1 .stroke {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.6);
+  color: transparent;
+}
+.hero-lead {
+  max-width: 620px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  color: var(--text-2);
+  line-height: 1.9;
+  margin-bottom: 40px;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 80px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px;
+  border-radius: 100px;
+  font-weight: 600; font-size: 15px;
+  transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--green-500);
+  color: #06080a;
+  box-shadow: 0 8px 32px rgba(34,211,107,0.25);
+}
+.btn-primary:hover {
+  background: var(--green-400);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(34,211,107,0.4);
+}
+.btn-ghost {
+  background: rgba(255,255,255,0.04);
+  color: var(--text-0);
+  border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--green-500);
+  color: var(--green-500);
+}
+.btn svg { width: 18px; height: 18px; transition: transform .25s; }
+.btn:hover svg { transform: translateX(3px); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.stat { padding-right: 24px; }
+.stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.5vw, 48px);
+  color: var(--text-0);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.stat-num .unit { font-size: 0.55em; color: var(--green-500); margin-left: 2px; }
+.stat-label {
+  font-size: 13px;
+  color: var(--text-3);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ========= SECTIONS ========= */
+section { position: relative; padding: 120px 0; }
+.section-head { max-width: 780px; margin-bottom: 64px; }
+.section-head h2 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  margin: 20px 0 20px;
+  line-height: 1.15;
+}
+.section-head p {
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 640px;
+}
+
+/* ========= ABOUT / PHILOSOPHY ========= */
+.about {
+  background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  border-top: 1px solid var(--border);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-copy h2 { font-size: clamp(28px, 3.8vw, 48px); margin-bottom: 24px; }
+.about-copy p {
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+.about-copy strong { color: var(--green-500); font-weight: 600; }
+.about-visual {
+  position: relative;
+  aspect-ratio: 1/1;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #11231a, #0a140f);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.about-visual::before {
+  content: "";
+  position: absolute; inset: -2px;
+  background: conic-gradient(from 0deg, transparent, var(--green-500), transparent 40%);
+  animation: rotate 8s linear infinite;
+  opacity: 0.35;
+}
+.about-visual::after {
+  content: ""; position: absolute; inset: 2px;
+  background: linear-gradient(135deg, #11231a, #0a140f);
+  border-radius: 22px;
+}
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+.about-badge {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 40px;
+}
+.about-badge .num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(64px, 9vw, 140px);
+  font-weight: 600;
+  color: var(--green-500);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 60px rgba(34,211,107,0.4);
+}
+.about-badge .sub {
+  display: block; margin-top: 16px;
+  font-size: 14px; color: var(--text-2); letter-spacing: 0.2em; text-transform: uppercase;
+}
+.about-badge .sub2 {
+  margin-top: 14px;
+  font-size: 13px; color: var(--text-3);
+}
+
+.values {
+  margin-top: 100px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.value {
+  padding: 36px 32px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: all .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.value::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green-500), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.value:hover { border-color: var(--border-strong); transform: translateY(-4px); }
+.value:hover::before { opacity: 1; }
+.value-icon {
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  background: rgba(34,211,107,0.12);
+  border-radius: 12px;
+  color: var(--green-500);
+  margin-bottom: 20px;
+}
+.value h3 { font-size: 18px; margin-bottom: 12px; }
+.value p { color: var(--text-2); font-size: 14px; line-height: 1.8; }
+
+/* ========= EXPLORER (3 entry points) ========= */
+.explore {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+}
+.tabs {
+  display: inline-flex;
+  padding: 6px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  margin-bottom: 48px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: all .25s ease;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text-0); }
+.tab-btn.active {
+  background: var(--green-500);
+  color: #06080a;
+  box-shadow: 0 4px 16px rgba(34,211,107,0.3);
+}
+.tab-panel { display: none; animation: fadeIn .5s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.entry {
+  display: block;
+  padding: 32px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: all .35s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.entry::after {
+  content: "→";
+  position: absolute; top: 28px; right: 28px;
+  color: var(--text-3);
+  font-size: 18px;
+  transition: all .3s;
+}
+.entry:hover {
+  border-color: var(--green-500);
+  transform: translateY(-4px);
+  background: linear-gradient(180deg, var(--bg-2), #0e1812);
+}
+.entry:hover::after {
+  color: var(--green-500);
+  transform: translate(3px, -3px);
+}
+.entry-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px; color: var(--green-500);
+  letter-spacing: 0.2em; margin-bottom: 16px;
+}
+.entry h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  padding-right: 32px;
+}
+.entry p {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.7;
+}
+.entry-tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 10px;
+  background: rgba(34,211,107,0.1);
+  color: var(--green-500);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+}
+
+/* ========= SERVICE / WORKFLOW ========= */
+.workflow {
+  background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+  border-top: 1px solid var(--border);
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.wf-card {
+  padding: 28px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: all .3s;
+  position: relative;
+}
+.wf-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-3);
+}
+.wf-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; color: var(--green-500);
+  margin-bottom: 12px;
+  letter-spacing: 0.1em;
+}
+.wf-card h4 { font-size: 16px; margin-bottom: 8px; }
+.wf-card p { font-size: 13px; color: var(--text-3); line-height: 1.7; }
+
+/* ========= WORKS ========= */
+.works {
+  background: var(--bg-0);
+  border-top: 1px solid var(--border);
+}
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.work {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  transition: all .35s ease;
+  cursor: pointer;
+}
+.work-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--work-c1, #163d27), var(--work-c2, #0a140f));
+  transition: transform .6s ease;
+}
+.work::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(34,211,107,0.25), transparent 40%),
+    linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7));
+  z-index: 2;
+}
+.work:hover .work-bg { transform: scale(1.05); }
+.work-content {
+  position: absolute; inset: 0; z-index: 3;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.work-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--green-400);
+  padding: 5px 10px;
+  background: rgba(34,211,107,0.15);
+  border: 1px solid rgba(34,211,107,0.3);
+  border-radius: 6px;
+}
+.work-title {
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 700;
+  color: var(--text-0);
+  line-height: 1.4;
+}
+.work-meta {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ========= CTA BAND ========= */
+.cta-band {
+  padding: 90px 0;
+  background: linear-gradient(135deg, #0d1b12 0%, #04080a 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: 50%;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(34,211,107,0.15), transparent 60%);
+  filter: blur(40px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.cta-inner h2 {
+  font-size: clamp(28px, 3.8vw, 48px);
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.cta-inner p {
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.cta-actions { display: flex; flex-direction: column; gap: 14px; }
+.cta-option {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  transition: all .3s;
+}
+.cta-option:hover {
+  background: rgba(34,211,107,0.08);
+  border-color: var(--green-500);
+  transform: translateX(4px);
+}
+.cta-option-label { font-size: 15px; font-weight: 600; color: var(--text-0); }
+.cta-option-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.cta-option-arrow {
+  width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--green-500);
+  color: #06080a;
+  flex-shrink: 0;
+}
+
+/* ========= CONTACT ========= */
+.contact {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+}
+.contact-info h2 { font-size: clamp(28px, 3.8vw, 48px); margin-bottom: 20px; }
+.contact-info p { color: var(--text-2); font-size: 15px; line-height: 1.9; margin-bottom: 32px; }
+.contact-points { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.contact-points li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px;
+  color: var(--text-1);
+}
+.contact-points li::before {
+  content: "✓";
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  background: rgba(34,211,107,0.15);
+  color: var(--green-500);
+  border-radius: 6px;
+  font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+}
+.form {
+  padding: 40px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.field label {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.field input, .field select, .field textarea {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  color: var(--text-0);
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all .2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--green-500);
+  background: var(--bg-3);
+  box-shadow: 0 0 0 4px rgba(34,211,107,0.1);
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.form .btn-primary { width: 100%; justify-content: center; padding: 18px; margin-top: 8px; }
+.consent {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 12px; color: var(--text-3);
+  margin-top: 16px;
+}
+.consent a { color: var(--green-500); text-decoration: underline; }
+
+/* ========= FOOTER ========= */
+.site-footer {
+  background: var(--bg-0);
+  border-top: 1px solid var(--border);
+  padding: 80px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--border);
+}
+.footer-brand p {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.9;
+  max-width: 320px;
+  margin-top: 20px;
+}
+.footer-col h5 {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a {
+  font-size: 14px; color: var(--text-1);
+  transition: color .2s;
+}
+.footer-col a:hover { color: var(--green-500); }
+.footer-bottom {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  padding-top: 32px;
+  font-size: 12px;
+  color: var(--text-3);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ========= MARQUEE ========= */
+.marquee {
+  padding: 30px 0;
+  background: var(--bg-0);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex; gap: 56px;
+  animation: marquee 35s linear infinite;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 2.6vw, 40px);
+  font-weight: 500;
+  color: var(--text-3);
+  letter-spacing: -0.01em;
+}
+.marquee-track span { display: inline-flex; align-items: center; gap: 56px; }
+.marquee-track .star { color: var(--green-500); font-weight: 400; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ========= REVEAL ANIMATION ========= */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 960px) {
+  .hero { padding: 120px 0 70px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .hero-stats .stat { padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .values { grid-template-columns: 1fr; margin-top: 60px; }
+  .entry-grid { grid-template-columns: 1fr; }
+  .workflow-grid { grid-template-columns: 1fr 1fr; }
+  .works-grid { grid-template-columns: repeat(2, 1fr); }
+  .work { aspect-ratio: 4/5; }
+  .cta-inner, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  section { padding: 80px 0; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; padding: 20px; background: rgba(6,8,10,0.98); gap: 16px;
+    border-top: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: grid; place-items: center; width: 40px; height: 40px;
+    background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; }
+  .menu-toggle svg { width: 20px; height: 20px; }
+  .nav-cta.desktop-only { display: none; }
+}
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .form { padding: 28px 22px; }
+  .tabs { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* focus rings for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--green-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a href="#" class="logo" aria-label="01 MARKETING ホーム">
+      <img src="01Marketingロゴ_500x120-2.png" alt="01 MARKETING" width="500" height="120">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">会社について</a>
+      <a href="#explore">サービス</a>
+      <a href="#works">実績</a>
+      <a href="#workflow">支援フロー</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+    <a href="#contact" class="nav-cta desktop-only">
+      無料相談する
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニュー">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb two"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow">Marketing Partner · Since 2015</span>
+    <h1 class="display">
+      ブランドを、<br>
+      <span class="accent">次の軌道</span>へ。<br>
+      <span class="stroke">01 MARKETING</span>
+    </h1>
+    <p class="hero-lead">
+      テレビ広告から、デジタル・SNS・クラウドファンディング、IPライセンスまで。<br>
+      戦略立案から制作・運用・効果測定までを一気通貫で支援し、<br>
+      ブランドの「知られる」「選ばれる」を、確かな数字で証明します。
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">
+        まずは無料で相談する
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#works" class="btn btn-ghost">
+        実績を見る
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num mono">350<span class="unit">+</span></div>
+        <div class="stat-label">支援プロジェクト累計</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num mono">98<span class="unit">%</span></div>
+        <div class="stat-label">クライアント継続率</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num mono">12<span class="unit">領域</span></div>
+        <div class="stat-label">対応できるマーケ手法</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num mono">24<span class="unit">h</span></div>
+        <div class="stat-label">初回返信の目安</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>TV ADVERTISING <span class="star">✦</span> OUT-OF-HOME <span class="star">✦</span> DIGITAL MEDIA <span class="star">✦</span> SNS PLANNING <span class="star">✦</span> CROWDFUNDING <span class="star">✦</span> ORIGINAL GOODS <span class="star">✦</span> MARKET RESEARCH <span class="star">✦</span> CREATIVE PLANNING <span class="star">✦</span></span>
+    <span>TV ADVERTISING <span class="star">✦</span> OUT-OF-HOME <span class="star">✦</span> DIGITAL MEDIA <span class="star">✦</span> SNS PLANNING <span class="star">✦</span> CROWDFUNDING <span class="star">✦</span> ORIGINAL GOODS <span class="star">✦</span> MARKET RESEARCH <span class="star">✦</span> CREATIVE PLANNING <span class="star">✦</span></span>
+  </div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <span class="eyebrow">About 01 MARKETING</span>
+        <h2>0から1を徹底サポート<br>成果にまっすぐ、走り続ける。</h2>
+        <p>
+          私たちは、<strong>戦略・クリエイティブ・調査・運用</strong>を横断して扱うマーケティング集団です。
+          広告代理店の枠にとらわれず、課題そのものから一緒に考え、最適な打ち手を組み立てます。
+        </p>
+        <p>
+          テレビCMのような大規模な認知施策から、小さく始めるSNSキャンペーン、クラウドファンディングの伴走、オリジナルグッズやIPライセンスの設計まで。
+          「あなたのブランドが、次にどこへ行くべきか」——その問いに、数字と感覚の両方で応えます。
+        </p>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-badge">
+          <div class="num mono">01</div>
+          <div class="sub">FROM ZERO TO ONE</div>
+          <div class="sub2">ゼロから、最初の「1」を。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="values">
+      <div class="value reveal">
+        <div class="value-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+        </div>
+        <h3>フルファネル対応</h3>
+        <p>認知から獲得、ファン化まで。一つの代理店で完結するから、施策が分断されず、データが溜まる。</p>
+      </div>
+      <div class="value reveal">
+        <div class="value-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 6-6"/></svg>
+        </div>
+        <h3>数字で語る</h3>
+        <p>「なんとなく良い」では納得しない。KPIを事前合意し、ダッシュボードで常時共有します。</p>
+      </div>
+      <div class="value reveal">
+        <div class="value-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>小さく早く、大きく育てる</h3>
+        <p>仮説検証は最小単位から。手応えを確かめながら、予算も施策もスケールさせていきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPLORE (3 TABS) ===================== -->
+<section class="explore" id="explore">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>あなたの知りたい入口から、<br>最適な打ち手が見つかる。</h2>
+      <p>「手法」「課題」「あなたの役割」——3つの切り口で、01 MARKETINGができることを整理しました。気になるカードから、ぜひお声がけください。</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist">
+      <button class="tab-btn active" data-tab="method" role="tab">プロモーション方法から探す</button>
+      <button class="tab-btn" data-tab="issue" role="tab">課題から探す</button>
+      <button class="tab-btn" data-tab="role" role="tab">担当業務から探す</button>
+    </div>
+
+    <!-- Tab 1: Method -->
+    <div class="tab-panel active" id="tab-method" role="tabpanel">
+      <div class="entry-grid">
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">01 / TV</div>
+          <h3>テレビ広告</h3>
+          <p>広域認知を一気に獲得。放送枠の選定から、CM制作、効果測定まで。</p>
+          <span class="entry-tag">お問い合わせ</span>
+        </a>
+        <a href="#works" class="entry reveal">
+          <div class="entry-num mono">02 / OOH</div>
+          <h3>野外・交通広告</h3>
+          <p>駅・屋外ビジョン・車両広告など。人の動線を捉えるリアル媒体。</p>
+          <span class="entry-tag">実績を見る</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">03 / Digital</div>
+          <h3>デジタル広告</h3>
+          <p>運用型広告・ディスプレイ・動画広告。数字で磨き上げる獲得施策。</p>
+          <span class="entry-tag">資料DL / 実績</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">04 / Owned</div>
+          <h3>自社サイト強化</h3>
+          <p>サイト分析・UX改善・コンテンツ設計。オウンドを資産に変える。</p>
+          <span class="entry-tag">資料DL</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">05 / SNS</div>
+          <h3>SNS企画</h3>
+          <p>運用・キャンペーン・インフルエンサー施策。ファンと一緒に育つ発信へ。</p>
+          <span class="entry-tag">資料DL</span>
+        </a>
+        <a href="#works" class="entry reveal">
+          <div class="entry-num mono">06 / CF</div>
+          <h3>クラウドファンディング企画</h3>
+          <p>ストーリー設計からPR・リターン設計まで。成功率を上げる伴走支援。</p>
+          <span class="entry-tag">実績 / 資料DL</span>
+        </a>
+        <a href="#works" class="entry reveal">
+          <div class="entry-num mono">07 / Goods</div>
+          <h3>オリジナルグッズ・ノベルティ</h3>
+          <p>企画・デザイン・工場選定まで。ブランド体験を「触れる形」に。</p>
+          <span class="entry-tag">実績 / お問い合わせ</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">08 / Research</div>
+          <h3>市場調査・トレンド分析</h3>
+          <p>キーワード/ホットワード分析、ターゲット理解のための一次調査。</p>
+          <span class="entry-tag">資料DL / お問い合わせ</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">09 / Creative</div>
+          <h3>クリエイティブ・プランニング</h3>
+          <p>サイト・ロゴ・名刺・グッズまで、ブランドを体現するデザイン設計。</p>
+          <span class="entry-tag">実績 / お問い合わせ</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab 2: Issue -->
+    <div class="tab-panel" id="tab-issue" role="tabpanel">
+      <div class="entry-grid">
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 01</div>
+          <h3>企業・ブランドの知名度を上げたい</h3>
+          <p>テレビ広告／野外広告を軸に、認知最大化のメディアミックスを設計します。</p>
+          <span class="entry-tag">TV / OOH</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 02</div>
+          <h3>少ない予算で認知効果を上げたい</h3>
+          <p>WEB広告とSNSマーケティングを組み合わせ、費用対効果の最適解を。</p>
+          <span class="entry-tag">WEB / SNS</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 03</div>
+          <h3>ECサイトへの流入を増やしたい</h3>
+          <p>ディスプレイ広告・SNS広告を中心に、購買導線を設計します。</p>
+          <span class="entry-tag">Display / SNS Ads</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 04</div>
+          <h3>自社サービスに合うお客様に広告を打ちたい</h3>
+          <p>ターゲット設計から配信設計まで、オーダーメイドで組み立てます。</p>
+          <span class="entry-tag">応相談</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 05</div>
+          <h3>ECや自社サイトの問い合わせを増やしたい</h3>
+          <p>リスティング広告、サイト分析・再構築、離脱改善で成果を引き上げる。</p>
+          <span class="entry-tag">Listing / Site Rebuild</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 06</div>
+          <h3>クラウドファンディングを成功させたい</h3>
+          <p>企画設計、PR、リターン設計まで。達成率を高める実戦的な伴走支援。</p>
+          <span class="entry-tag">お問い合わせ</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 07</div>
+          <h3>提案書を補強するデータが欲しい</h3>
+          <p>社内提案・コンペに効く、裏付けとなる調査・分析を短納期で。</p>
+          <span class="entry-tag">調査業務</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 08</div>
+          <h3>新規事業の可能性を探りたい</h3>
+          <p>市場調査・分析レポーティングで、意思決定の解像度を上げる。</p>
+          <span class="entry-tag">Market Research</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ISSUE 09</div>
+          <h3>新製品・IPライセンスの方向性を調べたい</h3>
+          <p>トレンド分析でグッズ開発・ライセンス戦略の仮説を鋭く。</p>
+          <span class="entry-tag">Trend Analysis</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab 3: Role -->
+    <div class="tab-panel" id="tab-role" role="tabpanel">
+      <div class="entry-grid">
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ROLE / Marketing</div>
+          <h3>マーケティング担当の方へ</h3>
+          <p>業務効率化、試作検討の情報収集、競合分析、ターゲット把握・理解。日々の実務を軽くし、深い洞察を生み出します。</p>
+          <span class="entry-tag">業務効率化 / 競合分析 / ターゲット</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ROLE / PR</div>
+          <h3>広報・宣伝担当の方へ</h3>
+          <p>競合分析、広告効果測定、予算配分、クリエイティブ相談。全体設計と効果検証を、チームの右腕として。</p>
+          <span class="entry-tag">効果測定 / 予算配分 / Creative</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ROLE / Planning</div>
+          <h3>企画担当の方へ</h3>
+          <p>企画ネタのトレンド分析、グッズデザイン、工場選定。アイデアを形にする工程を、丸ごと支援。</p>
+          <span class="entry-tag">Trend / Design / Factory</span>
+        </a>
+        <a href="#contact" class="entry reveal">
+          <div class="entry-num mono">ROLE / Sales</div>
+          <h3>営業担当の方へ</h3>
+          <p>提案内容を補強するデータ、自社タスク戦略、クライアント成長戦略・目標設定。受注率を底上げします。</p>
+          <span class="entry-tag">提案強化 / 戦略策定</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORKFLOW ===================== -->
+<section class="workflow" id="workflow">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">How We Work</span>
+      <h2>成果までの、<br>ひとつながりのプロセス。</h2>
+      <p>個々の施策を単発で終わらせず、市場環境の分析から効果測定・オウンドの強化まで、ひとつの流れとして設計します。</p>
+    </div>
+    <div class="workflow-grid">
+      <div class="wf-card reveal"><div class="wf-num">01</div><h4>市場環境分析・トレンド分析</h4><p>外部環境と潮流を読み、戦うフィールドを定義する。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">02</div><h4>調査</h4><p>一次・二次調査で、仮説の裏付けと抜け漏れの発見を。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">03</div><h4>キーワード・ホットワード分析</h4><p>検索・SNSデータから、いま動いている言葉を捉える。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">04</div><h4>ターゲット分析・設定・理解</h4><p>N1インタビュー×データで、刺さる相手を具体化する。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">05</div><h4>目標設定</h4><p>KGI / KPI をチームで合意。測れる目標に揃える。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">06</div><h4>戦略立案</h4><p>どこで、誰に、何を、どう伝えるか。勝ち筋を描く。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">07</div><h4>クリエイティブ・プランニング</h4><p>戦略を翻訳する表現設計。ビジュアル・コピー・体験まで。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">08</div><h4>メディアプランニング</h4><p>媒体特性と予算を踏まえ、最適な配信設計を組み立てる。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">09</div><h4>効果測定</h4><p>事前合意した指標を定期レビュー。次の一手を研ぎ澄ます。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">10</div><h4>オウンドメディア強化</h4><p>サイト・SNSを継続資産化し、広告依存から抜け出す。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">11</div><h4>サイト・ロゴ・グッズデザイン</h4><p>ブランドの顔となるクリエイティブを、一貫した思想で。</p></div>
+      <div class="wf-card reveal"><div class="wf-num">12</div><h4>社内システム業務効率化</h4><p>マーケ部門の運用フローを整え、本質的な仕事に時間を。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORKS ===================== -->
+<section class="works" id="works">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Selected Works</span>
+      <h2>数字と物語で語る、<br>これまでの挑戦。</h2>
+      <p>業界・ブランドステージ・予算感はさまざまですが、一つひとつの案件に、仮説と検証と物語があります。詳細はお問い合わせください。</p>
+    </div>
+
+    <div class="works-grid">
+      <article class="work reveal" style="--work-c1:#163d27; --work-c2:#0a1a12;">
+        <div class="work-bg"></div>
+        <div class="work-content">
+          <span class="work-tag">TV × DIGITAL</span>
+          <div>
+            <h3 class="work-title">全国CMと連動した、<br>Webサイト・SNSの統合キャンペーン</h3>
+            <div class="work-meta">CONSUMER BRAND · 2024</div>
+          </div>
+        </div>
+      </article>
+      <article class="work reveal" style="--work-c1:#12261a; --work-c2:#0a1410;">
+        <div class="work-bg"></div>
+        <div class="work-content">
+          <span class="work-tag">SNS CAMPAIGN</span>
+          <div>
+            <h3 class="work-title">フォロワー数1.8倍、<br>指名検索が急伸したSNS施策</h3>
+            <div class="work-meta">D2C · 2024</div>
+          </div>
+        </div>
+      </article>
+      <article class="work reveal" style="--work-c1:#1a2e20; --work-c2:#0d1a12;">
+        <div class="work-bg"></div>
+        <div class="work-content">
+          <span class="work-tag">CROWDFUNDING</span>
+          <div>
+            <h3 class="work-title">目標達成率450%の<br>クラウドファンディング伴走</h3>
+            <div class="work-meta">STARTUP · 2023</div>
+          </div>
+        </div>
+      </article>
+      <article class="work reveal" style="--work-c1:#103024; --work-c2:#07140e;">
+        <div class="work-bg"></div>
+        <div class="work-content">
+          <span class="work-tag">OOH</span>
+          <div>
+            <h3 class="work-title">主要ターミナル駅ジャックで、<br>初週売上を前年比180%に</h3>
+            <div class="work-meta">RETAIL · 2024</div>
+          </div>
+        </div>
+      </article>
+      <article class="work reveal" style="--work-c1:#1d3a27; --work-c2:#0f1f17;">
+        <div class="work-bg"></div>
+        <div class="work-content">
+          <span class="work-tag">GOODS / IP</span>
+          <div>
+            <h3 class="work-title">IPライセンスグッズの<br>企画・設計・販路構築</h3>
+            <div class="work-meta">ENTERTAINMENT · 2023</div>
+          </div>
+        </div>
+      </article>
+      <article class="work reveal" style="--work-c1:#0f2b1c; --work-c2:#06110c;">
+        <div class="work-bg"></div>
+        <div class="work-content">
+          <span class="work-tag">RESEARCH · STRATEGY</span>
+          <div>
+            <h3 class="work-title">新規事業ローンチに向けた、<br>市場調査 × 戦略立案プロジェクト</h3>
+            <div class="work-meta">NEW BUSINESS · 2024</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top: 56px;" class="reveal">
+      <a href="#contact" class="btn btn-ghost">
+        より詳しい実績資料を請求する
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA BAND ===================== -->
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div class="reveal">
+      <span class="eyebrow">Next Step</span>
+      <h2>まずは、<br>小さな相談から始めませんか。</h2>
+      <p>「何から手をつけていいか分からない」——その段階こそ、私たちの出番です。<br>お問い合わせ、資料請求、ちょっとした壁打ちでもお気軽に。</p>
+    </div>
+    <div class="cta-actions reveal">
+      <a href="#contact" class="cta-option">
+        <div>
+          <div class="cta-option-label">無料オンライン相談</div>
+          <div class="cta-option-sub">30分 / オンライン / 事前準備不要</div>
+        </div>
+        <span class="cta-option-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a href="#contact" class="cta-option">
+        <div>
+          <div class="cta-option-label">サービス資料のダウンロード</div>
+          <div class="cta-option-sub">PDF / 事業概要・実績・料金感</div>
+        </div>
+        <span class="cta-option-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a href="#works" class="cta-option">
+        <div>
+          <div class="cta-option-label">実績紹介を見る</div>
+          <div class="cta-option-sub">業種・手法別のケーススタディ</div>
+        </div>
+        <span class="cta-option-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>課題を、<br>言葉にするところから。</h2>
+        <p>営業・提案フェーズでのお困りごと、社内合意づくり、施策の方向性相談——どんな切り口でも構いません。内容を整理してご返答します。</p>
+        <ul class="contact-points">
+          <li>原則24時間以内にご返信します（営業日）</li>
+          <li>初回のご相談・お見積もりは無料です</li>
+          <li>NDA締結のうえでの個別相談にも対応可能</li>
+          <li>遠方の場合はオンライン会議で柔軟に対応</li>
+        </ul>
+      </div>
+
+      <form class="form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">お名前</label>
+            <input id="name" type="text" placeholder="山田 太郎" required>
+          </div>
+          <div class="field">
+            <label for="company">会社名</label>
+            <input id="company" type="text" placeholder="株式会社サンプル" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">メールアドレス</label>
+            <input id="email" type="email" placeholder="name@company.co.jp" required>
+          </div>
+          <div class="field">
+            <label for="phone">電話番号（任意）</label>
+            <input id="phone" type="tel" placeholder="03-0000-0000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="topic">ご相談のジャンル</label>
+          <select id="topic" required>
+            <option value="">選択してください</option>
+            <option>テレビ広告 / 野外・交通広告</option>
+            <option>デジタル広告 / SNS</option>
+            <option>自社サイト・オウンドメディア</option>
+            <option>クラウドファンディング</option>
+            <option>オリジナルグッズ・IPライセンス</option>
+            <option>市場調査 / 分析レポート</option>
+            <option>その他・未定</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">ご相談内容</label>
+          <textarea id="message" placeholder="現状の課題、検討中の施策、期待する成果などをご記入ください。" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          この内容で問い合わせる
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="consent">
+          <span>送信前に<a href="#">プライバシーポリシー</a>をご確認ください。入力いただいた情報はお問い合わせ対応の目的以外には使用しません。</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="01 MARKETING ホーム">
+          <img src="01Marketingロゴ_500x120-2.png" alt="01 MARKETING" width="500" height="120">
+        </a>
+        <p>ブランドが次に行くべき場所を、戦略・クリエイティブ・データの力で一緒に見つけます。</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#explore">テレビ / OOH 広告</a></li>
+          <li><a href="#explore">デジタル・SNS 広告</a></li>
+          <li><a href="#explore">クラウドファンディング</a></li>
+          <li><a href="#explore">グッズ・IP ライセンス</a></li>
+          <li><a href="#explore">市場調査・分析</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">会社について</a></li>
+          <li><a href="#works">実績紹介</a></li>
+          <li><a href="#workflow">支援フロー</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#contact">お問い合わせフォーム</a></li>
+          <li><a href="#contact">資料ダウンロード</a></li>
+          <li><a href="mailto:info@01marketing.co.jp">info@01marketing.co.jp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 01 MARKETING Co., Ltd. All rights reserved.</div>
+      <div>PRIVACY POLICY · TERMS · SITEMAP</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => {
+    if (window.scrollY > 20) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+    });
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Form submit (demo)
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert('お問い合わせを受け付けました。\n\n※これはデモ版のフォームです。本番実装時は送信先サーバーを接続してください。');
+  }
+</script>
+
+</body>
+</html>
